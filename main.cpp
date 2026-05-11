@@ -10,10 +10,6 @@ struct Person {
     string name{};
     int age{};
     string occupation{};
-    Person()
-    {
-        cout << "New Person Created" << endl;
-    }
 
     void details()
     {
@@ -23,18 +19,15 @@ struct Person {
         cout << occupation << endl;
         cout << string(10, '|') << endl << endl;
     }
-};
+}; // end Person struct
 
 
 void debug(const vector<Person>& data)
 {
-
-
     for (Person item : data)
     {
         item.details();
     }
-
 }
 
 int main() {
@@ -44,18 +37,21 @@ int main() {
 
     if (!file.is_open())
     {
+        // red text, a warning,
         cerr << "Unable to open file" << endl;
+        // what now! quit the app ?
     }
 
     // skip the first line, read and go to next row
     getline(file, line);
 
-    // 2. Read file line by line
+    // read in file, line by line
     while (getline(file, line)) {
         //cout << line << endl;
         Person p;
         string value;
 
+        // create stringstream obj and set tits value to current line
         stringstream currentLine;
         currentLine.str(line);
         // cout << "#### " << currentLine.view() << endl;
@@ -65,11 +61,11 @@ int main() {
         // get everything up until the first comma
         getline(currentLine, p.name, ',');
 
-        // and then the next comma
+        // and then up to the next comma
         getline(currentLine, value, ',');
-        p.age = stoi(value); // Convert string to int that's what out struct must have
+        p.age = stoi(value); // Convert string to int that's what our struct must have
 
-        // and then the next or the end of line, the return
+        // and then the next, or the end of line, the return
         getline(currentLine, p.occupation, ',');
 
 
